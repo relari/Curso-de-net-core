@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Xml.Linq;
 
 namespace Curso_de_net_core
 {
@@ -10,9 +11,9 @@ namespace Curso_de_net_core
 
             int year = 2026;
 
-            Console.WriteLine("Hello, World! " + year);
+            Console.WriteLine("Year " + year);
 
-            Console.WriteLine("Hello, World! {0}", year);
+            Console.WriteLine("Year {0}", year);
 
             int month = Convert.ToInt16("12");
             Console.WriteLine("Mount {0}", month);
@@ -20,8 +21,10 @@ namespace Curso_de_net_core
             double price = 15.8;
             Console.WriteLine("Price {0}", price);
 
-            string names = "Renzo Lavado";
-            Console.WriteLine("Hello, {0}", names);
+            string name = "Renzo Lavado";
+            Console.WriteLine("Hello, {0}", name);
+
+            Console.WriteLine($"Hello, {name}");
 
             decimal decimals = 2.07M;
             Console.WriteLine("Decimals = {0}", decimals);
@@ -64,7 +67,47 @@ namespace Curso_de_net_core
                 Console.WriteLine("El numero 2 es mayor");
             }
 
+            Object[] parametros = {"Renzo", 25, true};
+
+            var program = new Program();
+            program.metodo(parametros);
+            program.metodo_2("Kevin", 26, true);
+            program.metodo_3(31);
+
             Console.ReadLine();
+        }
+
+        private void metodo(Object[] parametros)
+        {
+            String nombre = (string) parametros[0];
+            int edad = (int) parametros[1];
+            bool valor = (bool) parametros[2];
+
+            funcion();
+            Console.WriteLine(suma());
+
+            void funcion()
+            {
+                Console.WriteLine($"El nombre {nombre} tiene {edad} anios y está {valor}");
+            }
+
+            int suma() => edad + 10;
+
+        }
+
+        private void metodo_2(params object[] parametros)
+        {
+            String nombre = (string) parametros[0];
+            int edad = (int) parametros[1];
+            bool valor = (bool) parametros[2];
+
+            metodo(parametros);
+        }
+
+        private void metodo_3(in int edad)
+        {
+            // edad = 18;
+            Console.WriteLine($"La edad es, {edad}");
         }
     }
 }
