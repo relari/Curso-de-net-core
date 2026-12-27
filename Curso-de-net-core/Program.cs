@@ -128,7 +128,15 @@ namespace Curso_de_net_core
                 string nombre = Console.ReadLine()?.Trim() ?? string.Empty;
                 estudianteIsPresent = school.findByName(nombre);
             } while (estudianteIsPresent);
+            
+            school.getStudents()
+                .ForEach(Console.WriteLine);
 
+            school.getStudents()
+                .Remove(estudiante);
+
+            school.getStudents()
+                .ForEach(alumno => Console.WriteLine(alumno.ToString()));
 
             Console.ReadKey();
         }
@@ -175,25 +183,7 @@ namespace Curso_de_net_core
             Console.WriteLine($"El alumno {nombre} tiene el curso {curso} y tiene {cantidad}");
         }
 
-        class Conversor
-        {
-            public static double velocidad;
-
-            public static void conversor1()
-            {
-                velocidad += 20;
-            }
-
-            public static void conversor2()
-            {
-                velocidad += 78;
-            }
-
-            public static void imprimir()
-            {
-                Console.WriteLine($"La velocidad es {velocidad}");
-            }
-        }
+        
 
         
     }

@@ -45,5 +45,10 @@ namespace Curso_de_net_core
                 return true;
             }
         }
+
+        public List<Estudiante> getStudents()
+        {
+            return students;
+        }
     }
 }

@@ -20,5 +20,10 @@ namespace Curso_de_net_core
         public int Edad { get; set; }
 
         public double Calificacion { get; set; }
+
+        public override string ToString()
+        {
+            return $"Name: {Nombre}, Age: {Edad}, Qualification: {Calificacion}";
+        }
     }
 }
